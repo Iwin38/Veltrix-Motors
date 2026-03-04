@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veltrix Motors | Performance. Protection. Possibility.</title>
+    <link rel="icon" href="data:,">
+    <!-- Modern luxury & futuristic typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color: #030305;
+            --surface-color: #0d0d12;
+            --surface-light: #16161c;
+            --text-primary: #ffffff;
+            --text-secondary: #9aa0a6;
+            --accent: #E50914;
+            /* Crimson / Aggressive Red */
+            --accent-hover: #ff1e27;
+            --silver: #e0e0e0;
+            --font-display: 'Syncopate', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Basic Reset & Scaffolding */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .text-accent {
+            color: var(--accent);
+        }
+
+        .text-silver {
+            color: var(--silver);
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .section-padding {
+            padding: 140px 0;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 36px;
+            font-family: var(--font-display);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+            /* Slight edge */
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            border: 1px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            box-shadow: 0 0 20px rgba(229, 9, 20, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 24px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(3, 3, 5, 0);
+            transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(3, 3, 5, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 16px 5%;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-mark {
+            width: 28px;
+            height: 28px;
+            background: var(--text-primary);
+            clip-path: polygon(50% 0%, 100% 100%, 50% 75%, 0% 100%);
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-mark {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover {
+            color: var(--accent);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Futuristic dark car placeholder */
+            background: url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+            z-index: -2;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(3, 3, 5, 0.9) 0%, rgba(3, 3, 5, 0.6) 50%, rgba(3, 3, 5, 0.2) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator .line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent);
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0) translateX(-50%);
+            }
+
+            40% {
+                transform: translateY(-15px) translateX(-50%);
+            }
+
+            60% {
+                transform: translateY(-7px) translateX(-50%);
+            }
+        }
+
+        /* Section Headings */
+        .section-header {
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 30px auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--surface-color);
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 24px;
+        }
+
+        .about-text strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+
+        /* Philosophy */
+        .philosophy {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at center, rgba(229, 9, 20, 0.03) 0%, transparent 70%);
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .phil-card {
+            background: var(--surface-light);
+            padding: 50px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .phil-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .phil-card:hover {
+            transform: translateY(-10px);
+            background: #1a1a20;
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .phil-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .phil-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 24px;
+            color: var(--accent);
+        }
+
+        .phil-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+
+        .phil-card p {
+            color: var(--text-secondary);
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        /* Vehicles */
+        .vehicles {
+            background: var(--surface-color);
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .vehicle-card {
+            position: relative;
+            cursor: pointer;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .vehicle-image {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vehicle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .vehicle-card:hover .vehicle-image img {
+            transform: scale(1.08);
+        }
+
+        .vehicle-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        }
+
+        .vehicle-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            z-index: 10;
+        }
+
+        .vehicle-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            transform: translateY(0);
+            transition: transform 0.4s ease;
+        }
+
+        .vehicle-info p {
+            color: var(--silver);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            transform: translateY(0);
+            transition: all 0.4s ease;
+        }
+
+        .vehicle-card:hover .vehicle-info h3 {
+            transform: translateY(-5px);
+            color: var(--accent);
+        }
+
+        .vehicle-card:hover .vehicle-info p {
+            transform: translateY(-5px);
+            opacity: 1;
+        }
+
+        /* Leadership Team */
+        .leadership {
+            background: var(--bg-color);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px 30px;
+        }
+
+        .team-member {
+            padding: 0 0 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+        }
+
+        .team-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            transition: border-color 0.4s ease;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1);
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+
+        .team-member:hover .team-image img {
+            filter: grayscale(0%) contrast(1.0);
+            transform: scale(1.1);
+        }
+
+        .team-member:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        .team-member:hover .team-image {
+            border-color: var(--accent);
+        }
+
+        .team-role {
+            font-family: var(--font-display);
+            color: var(--accent);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .team-name {
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .team-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Vision Statement */
+        .vision {
+            background: linear-gradient(rgba(3, 3, 5, 0.9), rgba(3, 3, 5, 0.9)), url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=1920') center/cover fixed no-repeat;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .vision-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .vision-content p {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .vision-content p.highlight {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-top: 50px;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 80px 5% 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1300px;
+            margin: 0 auto 60px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 24px;
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .footer-about {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+
+        .footer-heading {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+
+            .about-grid,
+            .vehicle-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(3, 3, 5, 0.95);
+                backdrop-filter: blur(12px);
+                padding: 20px 5%;
+                gap: 20px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .philosophy-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+                line-height: 1.3;
+            }
+
+            .vision-content p {
+                font-size: 1.2rem;
+            }
+
+            .section-padding {
+                padding: 80px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-mark"></div>
+            VELTRIX
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#philosophy">Philosophy</a></li>
+            <li><a href="#vehicles">Models</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+        </ul>
+        <button class="menu-toggle">☰</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>Performance.<br><span class="text-accent">Protection.</span><br>Possibility.</h1>
+                <p>Veltrix Motors builds vehicles engineered for power, precision, and safety — from high-performance
+                    machines to accessible everyday cars.</p>
+                <div class="btn-group">
+                    <a href="#vehicles" class="btn btn-primary">Discover Veltrix</a>
+                    <a href="#about" class="btn btn-outline">Our Vision</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            Scroll
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section-padding" id="about">
+        <div class="container about-grid">
+            <div class="about-text reveal">
+                <div class="divider" style="margin: 0 0 30px 0;"></div>
+                <h2 style="font-size: 2rem; margin-bottom: 24px;">Engineering the Future of Driving</h2>
+                <p><strong>Veltrix Motors is a bold, newly established automotive manufacturer</strong> building our own
+                    original vehicles from the ground up.</p>
+                <p>From high-performance beasts to reliable budget cars, we engineer every model with precision, power,
+                    and advanced safety at its core.</p>
+                <p>We don’t outsource our vision — we design, engineer, and manufacture each Veltrix car to deliver
+                    performance, protection, and possibility for everyone.</p>
+            </div>
+            <div class="about-image reveal delay-1">
+                <!-- Secondary car or abstract engineering image -->
+                <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=800"
+                    alt="Veltrix Engineering">
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy section-padding" id="philosophy">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Brand Philosophy</h2>
+                <div class="divider"></div>
+                <p>The core pillars that drive our innovation, engineering, and design ethos.</p>
+            </div>
+
+            <div class="philosophy-grid">
+                <!-- Card 1 -->
+                <div class="phil-card reveal delay-1">
+                    <svg class="phil-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <h3>Performance</h3>
+                    <p>Built to dominate every road with precision engineering and aggressive power. Relentless forward
+                        momentum.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="phil-card reveal delay-2">
+                    <svg class="phil-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                        </path>
+                    </svg>
+                    <h3>Safety</h3>
+                    <p>Advanced protection systems designed to safeguard drivers and families. Security engineered into
+                        every frame.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="phil-card reveal delay-3">
+                    <svg class="phil-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                        </path>
+                    </svg>
+                    <h3>Accessibility</h3>
+                    <p>High-quality vehicles designed to be powerful, reliable, and affordable without compromising on
+                        luxury.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Vehicles Section -->
+    <section class="vehicles section-padding" id="vehicles">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Future Models</h2>
+                <div class="divider"></div>
+                <p>Discover our upcoming concepts ranging from high-performance hypercars to smart urban mobility.</p>
+            </div>
+
+            <div class="vehicle-grid">
+                <!-- Vehicle 1 -->
+                <div class="vehicle-card reveal delay-1">
+                    <div class="vehicle-image">
+                        <img src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&q=80&w=800"
+                            alt="Veltrix V1">
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Veltrix V1</h3>
+                        <p>Hyper Performance</p>
+                    </div>
+                </div>
+
+                <!-- Vehicle 2 -->
+                <div class="vehicle-card reveal delay-2">
+                    <div class="vehicle-image">
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=800"
+                            alt="Veltrix S Series">
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Veltrix S Series</h3>
+                        <p>Smart Sedan</p>
+                    </div>
+                </div>
+
+                <!-- Vehicle 3 -->
+                <div class="vehicle-card reveal delay-3">
+                    <div class="vehicle-image">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=800"
+                            alt="Veltrix Urban X">
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Veltrix Urban X</h3>
+                        <p>Budget Smart Mobility</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;" class="reveal">
+                <a href="#" class="btn btn-outline">View Full Lineup</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="leadership section-padding" id="leadership">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Leadership</h2>
+                <div class="divider"></div>
+                <p>The architects behind Veltrix Motors' vision, innovation, and design narrative.</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member reveal">
+                    <div class="team-image">
+                        <img src="iwin.jpeg" alt="Iwin Sajimon">
+                    </div>
+                    <div>
+                        <div class="team-role">C.E.O</div>
+                        <div class="team-name">Iwin Sajimon</div>
+                        <p class="team-description">Guiding the overarching vision of Veltrix Motors, focusing on
+                            relentless innovation and market disruption.</p>
+                    </div>
+                </div>
+                <div class="team-member reveal delay-1">
+                    <div class="team-image">
+                        <img src="jeremiah.jpeg" alt="Jeremiah">
+                    </div>
+                    <div>
+                        <div class="team-role">C.T.O</div>
+                        <div class="team-name">Jeremiah</div>
+                        <p class="team-description">Spearheading technological advancements, precision electronics, and
+                            next-generation safety systems.</p>
+                    </div>
+                </div>
+                <div class="team-member reveal delay-2">
+                    <div class="team-image">
+                        <img src="sabin.jpeg" alt="Sabin">
+                    </div>
+                    <div>
+                        <div class="team-role">Operations Director</div>
+                        <div class="team-name">Sabin</div>
+                        <p class="team-description">Ensuring pristine manufacturing pipelines and global supply chain
+                            excellence.</p>
+                    </div>
+                </div>
+                <div class="team-member reveal">
+                    <div class="team-image">
+                        <img src="sonu.jpeg" alt="Sonu">
+                    </div>
+                    <div>
+                        <div class="team-role">Head of Design</div>
+                        <div class="team-name">Sonu</div>
+                        <p class="team-description">Crafting the aggressive, aerodynamic aesthetic that defines every
+                            Veltrix vehicle.</p>
+                    </div>
+                </div>
+                <div class="team-member reveal delay-1">
+                    <div class="team-image">
+                        <img src="filjo.jpeg" alt="Filjo">
+                    </div>
+                    <div>
+                        <div class="team-role">Executive Salesman</div>
+                        <div class="team-name">Filjo</div>
+                        <p class="team-description">Driving customer relationships and establishing Veltrix's global
+                            luxury dealership presence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Statement Section -->
+    <section class="vision section-padding">
+        <div class="container">
+            <div class="vision-content reveal">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 30px; opacity: 0.5;">
+                    <path
+                        d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1.5.5 1.5 1.5L5 21z">
+                    </path>
+                    <path
+                        d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.5c0 1-.5 1.5-1.5 1.5L17 21z">
+                    </path>
+                </svg>
+                <p>Veltrix Motors is built to dominate every road — from high-performance beasts to reliable everyday
+                    machines.</p>
+                <p>We engineer aggressive, precision-driven vehicles that deliver power, style, and control.</p>
+                <p>At the same time, Veltrix is committed to making budget-friendly cars that are accessible without
+                    compromising quality.</p>
+                <p>Safety is at our core — every model is designed with advanced protection systems to ensure maximum
+                    security for drivers and families.</p>
+                <p class="highlight">Veltrix doesn't just build cars.<br>We build performance, protection, and
+                    possibility for everyone.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="footer-logo">
+                    <span style="color: var(--accent);">V</span>ELTRIX
+                </a>
+                <p class="footer-about">Engineering the future of driving with zero compromises on performance, safety,
+                    and possibility.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Vehicles</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Veltrix V1</a></li>
+                    <li><a href="#">S Series</a></li>
+                    <li><a href="#">Urban X</a></li>
+                    <li><a href="#">Concept Cars</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Corporate</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#leadership">Leadership</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Locate Dealer</a></li>
+                    <li><a href="#">Roadside Assistance</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="copyright">
+                &copy; 2026 Veltrix Motors. All rights reserved. Designed for possibility.
+            </div>
+            <div class="social-icons">
+                <a href="#" class="social-icon" aria-label="Facebook">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+                <a href="#" class="social-icon" aria-label="Twitter">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M22 4.01c-1 .49-1.98.68-3 .99-1.12-1.26-2.7-1.94-4.5-1.94-3.9 0-7 3.1-7 7 0 .55.06 1.09.18 1.61C5.1 11.41 2.5 9.17 1 6c-.6 1-.9 2.1-.9 3.3 0 2.4 1.2 4.5 3.1 5.8-.8-.02-1.6-.26-2.3-.6v.1c0 2.5 1.8 4.6 4.1 5.1-.4.1-.9.2-1.4.2-.3 0-.7-.03-1-.07.7 2.1 2.6 3.6 4.9 3.6-1.8 1.4-4 2.2-6.4 2.2-.4 0-.8-.02-1.2-.06 2.3 1.5 5 2.3 7.9 2.3 9.4 0 14.5-7.8 14.5-14.5 0-.2 0-.4-.01-.6 1-.7 1.9-1.6 2.6-2.6z">
+                        </path>
+                    </svg>
+                </a>
+                <a href="#" class="social-icon" aria-label="Instagram">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="developer-credit team-member reveal"
+            style="border: none; padding: 0; margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05);">
+            <div class="team-image" style="width: 60px; height: 60px; margin: 0 auto;">
+                <img src="edwin_joseph.png" alt="Edwin Joseph">
+            </div>
+            <div>
+                <div class="team-role">Web Page Designer</div>
+                <div class="team-name" style="color: #fff;">Edwin Joseph</div>
+                <p class="team-description" style="max-width: 500px; margin: 0 auto;">Architecting the digital presence
+                    of Veltrix Motors to seamlessly blend high-end luxury with aesthetic intelligence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for Scroll Reveal Animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        observer.unobserve(entry.target); // Run animation once
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>
