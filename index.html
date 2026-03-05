@@ -160,7 +160,7 @@
             padding: 24px 5%;
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             z-index: 1000;
             background: rgba(3, 3, 5, 0);
             transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease;
@@ -171,6 +171,7 @@
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             padding: 16px 5%;
+            align-items: center;
         }
 
         .logo {
@@ -196,6 +197,17 @@
         .logo:hover .logo-mark {
             background: var(--accent);
             transform: scale(1.1);
+        }
+
+        .nav-logo {
+            height: 256px;
+            width: auto;
+            object-fit: contain;
+            transition: height 0.4s ease;
+        }
+
+        nav.scrolled .nav-logo {
+            height: 48px;
         }
 
         .nav-links {
@@ -770,6 +782,10 @@
         }
 
         @media (max-width: 768px) {
+            .nav-logo {
+                height: 100px;
+            }
+
             .nav-links {
                 display: none;
                 flex-direction: column;
@@ -777,10 +793,11 @@
                 top: 100%;
                 left: 0;
                 width: 100%;
-                background: rgba(3, 3, 5, 0.95);
-                backdrop-filter: blur(12px);
-                padding: 20px 5%;
-                gap: 20px;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 40px 5%;
+                gap: 24px;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             }
 
@@ -801,13 +818,36 @@
                 grid-template-columns: 1fr;
             }
 
+            .footer-bottom {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+            }
+
+            .social-icons {
+                order: -1;
+            }
+
+            .developer-credit {
+                justify-content: center;
+                width: 100%;
+            }
+
             .hero h1 {
                 font-size: 1.8rem;
                 line-height: 1.3;
             }
 
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .about-text h2 {
+                font-size: 1.5rem !important;
+            }
+
             .vision-content p {
-                font-size: 1.2rem;
+                font-size: 1.1rem;
             }
 
             .section-padding {
@@ -822,8 +862,7 @@
     <!-- Navigation -->
     <nav id="navbar">
         <a href="#" class="logo">
-            <div class="logo-mark"></div>
-            VELTRIX
+            <img src="logo.png" alt="Veltrix Motors Logo" class="nav-logo">
         </a>
         <ul class="nav-links">
             <li><a href="#about">Our Story</a></li>
@@ -1077,8 +1116,9 @@
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
-                <a href="#" class="footer-logo">
-                    <span style="color: var(--accent);">V</span>ELTRIX
+                <a href="#" class="footer-logo" style="display: block; margin-bottom: 20px;">
+                    <img src="logo.png" alt="Veltrix Motors Logo"
+                        style="height: 320px; width: auto; object-fit: contain;">
                 </a>
                 <p class="footer-about">Engineering the future of driving with zero compromises on performance, safety,
                     and possibility.</p>
@@ -1119,6 +1159,21 @@
             <div class="copyright">
                 &copy; 2026 Veltrix Motors. All rights reserved. Designed for possibility.
             </div>
+
+            <div class="developer-credit" style="display: flex; align-items: center; gap: 12px;">
+                <div class="team-image"
+                    style="width: 36px; height: 36px; border-radius: 50%; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+                    <img src="edwin_joseph.png" alt="Edwin Joseph"
+                        style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.1);">
+                </div>
+                <div style="text-align: left; line-height: 1.2;">
+                    <div
+                        style="font-family: var(--font-display); color: var(--accent); font-size: 0.5rem; letter-spacing: 1.5px; font-weight: 700;">
+                        WEB PAGE DESIGNER</div>
+                    <div style="color: #fff; font-size: 0.8rem; font-weight: 400;">Edwin Joseph</div>
+                </div>
+            </div>
+
             <div class="social-icons">
                 <a href="#" class="social-icon" aria-label="Facebook">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1144,19 +1199,6 @@
                 </a>
             </div>
         </div>
-
-        <div class="developer-credit team-member reveal"
-            style="border: none; padding: 0; margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05);">
-            <div class="team-image" style="width: 60px; height: 60px; margin: 0 auto;">
-                <img src="edwin_joseph.png" alt="Edwin Joseph">
-            </div>
-            <div>
-                <div class="team-role">Web Page Designer</div>
-                <div class="team-name" style="color: #fff;">Edwin Joseph</div>
-                <p class="team-description" style="max-width: 500px; margin: 0 auto;">Architecting the digital presence
-                    of Veltrix Motors to seamlessly blend high-end luxury with aesthetic intelligence.</p>
-            </div>
-        </div>
     </footer>
 
     <!-- Scripts -->
@@ -1172,7 +1214,7 @@
         // Navbar Scroll Effect
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
+            if (window.scrollY > window.innerHeight - 80) {
                 navbar.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');
